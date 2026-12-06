@@ -1,3 +1,4 @@
+{% component geogebra(name, file, caption, coords) %}
 <script>
   function load_{{ name }}() {
     console.log('loading {{ name }} geogebra demo');
@@ -35,3 +36,4 @@
   </div>
   {{ caption | markdown | safe }}
 </div>
+{% endcomponent geogebra %}

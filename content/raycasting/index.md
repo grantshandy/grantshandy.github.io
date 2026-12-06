@@ -108,11 +108,7 @@ I admit this is a bit confusing so I'll explain what this means in more depth:
 Here's an example diagram of what it looks like when a player looks at a "horizontal wall".
 This diagram is interactive, try dragging around the player!
 
-{{ geogebra(
-    file="/ggb/horizontal.ggb"
-    name="horizontal"
-    caption="Notice how only the *width* between extensions changes when the player moves."
-    coords="-2.78, 13.18, -4.48, 7.48") }}
+{{ <geogebra file="/ggb/horizontal.ggb" name="horizontal" caption="Notice how only the *width* between extensions changes when the player moves." coords="-2.78, 13.18, -4.48, 7.48" /> }}
 
 In horizontal wall intersections the height between "extensions" is always one, while the width between extensions can be derived from the angle of the ray.
 We always move up or down by exactly one and right or left by an amount determined by the angle of the ray.
@@ -128,12 +124,7 @@ $$ \Delta W = \frac{\Delta H}{\tan(\theta)} $$
 ### Vertical Intersections
 Here's another interactive diagram of what it looks like when a ray intersects with a "vertical wall".
 
-{{ geogebra(
-    file="/ggb/vertical.ggb"
-    name="vertical"
-    caption="Here the *height* between extensions changes while the width stays the same."
-    coords="-3.097, 8.238, 2.274, 10.769")
-}}
+{{ <geogebra file="/ggb/vertical.ggb" name="vertical" caption="Here the *height* between extensions changes while the width stays the same." coords="-3.097, 8.238, 2.274, 10.769" /> }}
 
 Vertical grid intersections are the same as horizontal grid intersections, just rotated 90°.
 In vertical grid intersections the *width* between our "ray extensions" is constant while the *height* is created from the angle of the ray.

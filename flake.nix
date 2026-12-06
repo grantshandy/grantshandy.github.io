@@ -1,39 +1,43 @@
 {
   inputs = {
     utils.url = "github:numtide/flake-utils";
-    nixpkgs.url = "github:nixos/nixpkgs";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     katex = {
       url = "https://github.com/KaTeX/KaTeX/releases/download/v0.16.9/katex.zip";
       flake = false;
     };
   };
 
-  outputs = { nixpkgs, utils, katex, ... }:
-    utils.lib.eachDefaultSystem (system:
+  outputs =
+    {
+      nixpkgs,
+      utils,
+      katex,
+      ...
+    }:
+    utils.lib.eachDefaultSystem (
+      system:
       let
         pkgs = import nixpkgs { inherit system; };
 
-        # let me know if there's a better way to do this :)
-        link_katex = pkgs.writeShellScriptBin "link_katex"
-          ''
-            rm -rf static/katex
-            ln -s ${katex} static/katex
-          '';
-
-        buildInputs = [ pkgs.zola link_katex ];
+        copyKatex = ''
+          rm -rf static/katex
+          cp -r --no-preserve=mode ${katex} static/katex
+        '';
       in
       {
         defaultPackage = pkgs.stdenv.mkDerivation {
-          inherit buildInputs;
-
+          pname = "grantshandy.github.io";
           version = "0.0.1";
-          name = "grantshandy.github.io";
           src = ./.;
 
-          checkPhase = "zola check";
+          nativeBuildInputs = [
+            pkgs.zola
+            pkgs.cacert # zola 0.23 panics without CA certs, even offline
+          ];
 
           buildPhase = ''
-            link_katex
+            ${copyKatex}
             zola build
           '';
 
@@ -44,10 +48,11 @@
         };
 
         devShell = pkgs.mkShell {
-          shellHook = "link_katex";
-          inherit buildInputs;
+          packages = [ pkgs.zola ];
+          shellHook = copyKatex;
         };
 
         formatter = pkgs.nixfmt-rfc-style;
-      });
+      }
+    );
 }

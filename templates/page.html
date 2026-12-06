@@ -2,10 +2,22 @@
 
 {% block head %}
 {% if page.extra.katex %}
-{{ macros::katex() }}
+<link rel="stylesheet" href="{{ get_url(path='katex/katex.css') }}">
+<script defer src="{{ get_url(path='katex/katex.js') }}"></script>
+<script defer src="{{ get_url(path='auto-render.js') }}"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        renderMathInElement(document.body, {
+            delimiters: [
+              {left: "$$", right: "$$", display: true},
+              {left: "$", right: "$", display: false},
+            ]
+        });
+    });
+</script>
 {% endif %}
 {% if page.extra.geogebra %}
-{{ macros::geogebra() }}
+<script src="{{ get_url(path='geogebra.js') }}"></script>
 {% endif %}
 {% endblock head %}
 
