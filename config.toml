@@ -1,4 +1,4 @@
-base_url = "https://grantshandy.github.io"
+base_url = "https://granthandy.xyz"
 build_search_index = false
 
 [markdown.highlighting]
